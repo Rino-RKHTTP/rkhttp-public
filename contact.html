@@ -448,26 +448,37 @@ Copyright &copy;<script>document.write(new Date().getFullYear());</script> All r
     <!-- Footer Area End -->
 
     <script>
-        $("#submit-form").submit((e)=>{
-            e.preventDefault()
-            $.ajax({
-                url:"https://script.google.com/macros/s/AKfycby-fdLpINbQpJy0S1s1VPFcwt3m07tiE7ED9_OYMlIm-6gyhBhL5mQZPupXMvErSCSlyg/exec",
-                
-                data:$("#submit-form").serialize(),
-                method:"post",
-                success:function (response){
-                    alert("Form submitted successfully")
-                    window.location.reload()
-                    // window.location.href="thankyou.html"
-                },
-                error:function (err){
-                    alert("Something Error")
-    
-                }
-            })
-        })
-    </script>
-
+       <script>
+$("#submit-form").submit((e)=>{
+    e.preventDefault()
+    $.ajax({
+        url:"https://api.web3forms.com/submit",
+        data:{
+            access_key: "30d58664-6f0a-4d4a-9022-4ebf9e8e1223",
+            subject: "New Client Registration - RKHTTP",
+            from_name: "RKHTTP Contact Form",
+            name: $("#submit-form [name='name']").val(),
+            contact_number: $("#submit-form [name='number']").val(),
+            email: $("#submit-form [name='Email']").val(),
+            age: $("#submit-form [name='age']").val(),
+            gender: $("#submit-form [name='gender']").val(),
+            message: $("#submit-form [name='message']").val()
+        },
+        method:"POST",
+        success:function (response){
+            if(response.success){
+                alert("Form submitted successfully")
+                window.location.reload()
+            } else {
+                alert("Something Error")
+            }
+        },
+        error:function (err){
+            alert("Something Error")
+        }
+    })
+})
+</script>
 
     <!-- **** All JS Files ***** -->
     <!-- jQuery 2.2.4 -->
