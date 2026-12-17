@@ -447,39 +447,44 @@ Copyright &copy;<script>document.write(new Date().getFullYear());</script> All r
     </footer>
     <!-- Footer Area End -->
 
-    <script>
-       <script>
-$("#submit-form").submit((e)=>{
-    e.preventDefault()
-    $.ajax({
-        url:"https://api.web3forms.com/submit",
-        data:{
-            access_key: "30d58664-6f0a-4d4a-9022-4ebf9e8e1223",
-            subject: "New Client Registration - RKHTTP",
-            from_name: "RKHTTP Contact Form",
-            name: $("#submit-form [name='name']").val(),
-            contact_number: $("#submit-form [name='number']").val(),
-            email: $("#submit-form [name='Email']").val(),
-            age: $("#submit-form [name='age']").val(),
-            gender: $("#submit-form [name='gender']").val(),
-            message: $("#submit-form [name='message']").val()
-        },
-        method:"POST",
-        success:function (response){
-            if(response.success){
-                alert("Form submitted successfully")
-                window.location.reload()
-            } else {
-                alert("Something Error")
-            }
-        },
-        error:function (err){
-            alert("Something Error")
-        }
-    })
-})
-</script>
+  <script>
+$(document).ready(function () {
+  $("#submit-form").on("submit", async function (e) {
+    e.preventDefault();
 
+    const payload = {
+      access_key: "30d58664-6f0a-4d4a-9022-4ebf9e8e1223",
+      subject: "New Client Registration - RKHTTP",
+      name: $("#submit-form [name='name']").val(),
+      contact_number: $("#submit-form [name='number']").val(),
+      email: $("#submit-form [name='Email']").val(),
+      age: $("#submit-form [name='age']").val(),
+      gender: $("#submit-form [name='gender']").val(),
+      message: $("#submit-form [name='message']").val()
+    };
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert("Form submitted successfully");
+        window.location.reload();
+      } else {
+        alert("Something Error");
+      }
+    } catch (err) {
+      alert("Something Error");
+    }
+  });
+});
+</script>
     <!-- **** All JS Files ***** -->
     <!-- jQuery 2.2.4 -->
     <script src="js/jquery.min.js"></script>
